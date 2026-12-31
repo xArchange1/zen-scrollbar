@@ -21,7 +21,7 @@ const number = (name, fallback) => {
   return value >= 0 ? value : fallback;
 };
 
-const buildCSS = ({ disabled, size, hoverSize }) => {
+const buildCSS = ({ disabled, left, size, hoverSize }) => {
   const xul = "@namespace url(http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul);";
   if (disabled) {
     return `${xul}
@@ -40,6 +40,12 @@ const buildCSS = ({ disabled, size, hoverSize }) => {
       &[zen-scrollbar="left"] thumb { clip-path: inset(0 ${cut} 0 0 round 99px) !important; }
       &[zen-scrollbar="bottom"] thumb { clip-path: inset(${cut} 0 0 0 round 99px) !important; }`;
   };
+  // On settings pages the bar leaves its scroller. Out there, the mouse only finds it if the
+  // scroller's overflow reaches as far, which the shadow does. No-drag is needed because the
+  // navigation can be dragged to move the window.
+  const settings = `
+    vbox.main-content, *|*#zen-settings-panes { box-shadow: -100vw 0 transparent !important; }
+    scrollbar[zen-scrollbar-shown] { -moz-window-dragging: no-drag !important; }`;
   return `${xul}
     scrollbar {
       opacity: 0 !important;
@@ -54,7 +60,8 @@ const buildCSS = ({ disabled, size, hoverSize }) => {
       }
       ${clip(size)}
       &:is(:hover, :active) { ${clip(hoverSize)} }
-    }`;
+    }
+    ${left ? settings : ""}`;
 };
 
 const removeSheet = () => {
@@ -69,6 +76,7 @@ const apply = () => {
     disabled: bool("disabled", false),
     left: bool("left", false),
     onScroll: bool("on-scroll", true),
+    onArrowKeys: bool("on-arrow-keys", true),
     delay: number("delay", 1000),
     distance: number("distance", 40),
     size: number("size", 6),
@@ -101,6 +109,8 @@ const start = () => {
         mousemove: { capture: true, mozSystemGroup: true },
         mouseout: { capture: true, mozSystemGroup: true },
         wheel: { capture: true, mozSystemGroup: true, passive: true },
+        keydown: { capture: true, mozSystemGroup: true, passive: true },
+        scroll: { capture: true, mozSystemGroup: true, passive: true },
       },
     },
     allFrames: true,

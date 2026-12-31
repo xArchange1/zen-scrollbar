@@ -18,6 +18,12 @@
     "defaultValue": true
   },
   {
+    "property": "zen-scrollbar.on-arrow-keys",
+    "label": "Show scrollbar on up/down arrow keys",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
     "property": "zen-scrollbar.delay",
     "label": "Fade-out delay (ms)",
     "type": "string",
