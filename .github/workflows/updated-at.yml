@@ -1,0 +1,22 @@
+# Sine only installs an update when updatedAt in theme.json is newer than the installed one.
+name: Bump updatedAt
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "preferences.json", "theme.json"]
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i -E "s/(\"updatedAt\": \")[^\"]*/\1$(date -u +%FT%TZ)/" theme.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump updatedAt"
+          git push

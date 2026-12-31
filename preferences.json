@@ -1,0 +1,48 @@
+[
+  {
+    "property": "zen-scrollbar.disabled",
+    "label": "Disable scrollbar",
+    "type": "checkbox",
+    "defaultValue": false
+  },
+  {
+    "property": "zen-scrollbar.left",
+    "label": "Show scrollbar on the left",
+    "type": "checkbox",
+    "defaultValue": false
+  },
+  {
+    "property": "zen-scrollbar.on-scroll",
+    "label": "Show scrollbar on mouse scroll",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "zen-scrollbar.delay",
+    "label": "Fade-out delay (ms)",
+    "type": "string",
+    "defaultValue": "1000",
+    "placeholder": "1000"
+  },
+  {
+    "property": "zen-scrollbar.distance",
+    "label": "Mouse distance from the edge that shows the scrollbar (px)",
+    "type": "string",
+    "defaultValue": "40",
+    "placeholder": "40"
+  },
+  {
+    "property": "zen-scrollbar.size",
+    "label": "Scrollbar size (px)",
+    "type": "string",
+    "defaultValue": "6",
+    "placeholder": "6"
+  },
+  {
+    "property": "zen-scrollbar.hover-size",
+    "label": "Scrollbar size when the mouse is over it (px)",
+    "type": "string",
+    "defaultValue": "10",
+    "placeholder": "10"
+  }
+]

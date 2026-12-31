@@ -1,0 +1,21 @@
+{
+  "id": "zen-scrollbar",
+  "name": "Zen Scrollbar",
+  "description": "Auto-hiding scrollbars you can move, resize and time, in the sidebar and on web pages.",
+  "homepage": "https://github.com/xArchange1/zen-scrollbar",
+  "author": "xArchange1",
+  "version": "1.0.0",
+  "createdAt": "2026-12-31",
+  "updatedAt": "2026-12-31T00:00:00Z",
+  "readme": "https://raw.githubusercontent.com/xArchange1/zen-scrollbar/main/README.md",
+  "image": "https://raw.githubusercontent.com/xArchange1/zen-scrollbar/main/image.png",
+  "preferences": "preferences.json",
+  "scripts": {
+    "src/loader.uc.mjs": {
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  },
+  "supportsUnload": true,
+  "tags": ["scrollbar", "sidebar"],
+  "fork": ["zen"]
+}
